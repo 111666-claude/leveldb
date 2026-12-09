@@ -393,6 +393,8 @@ if(LEVELDB_BUILD_TESTS)
 
   leveldb_test("db/c_test.c")
 
+  leveldb_test("db/repair_report_test.cc")
+
   if(NOT BUILD_SHARED_LIBS)
     # TODO(costan): This test also uses
     #               "util/env_{posix|windows}_test_helper.h"

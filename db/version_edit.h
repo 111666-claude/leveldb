@@ -78,6 +78,12 @@ class VersionEdit {
   void EncodeTo(std::string* dst) const;
   Status DecodeFrom(const Slice& src);
 
+  // Files added by this edit (level, metadata).  Used by repair to detect
+  // table references whose files are missing from the directory.
+  const std::vector<std::pair<int, FileMetaData>>& GetNewFiles() const {
+    return new_files_;
+  }
+
   std::string DebugString() const;
 
  private:
